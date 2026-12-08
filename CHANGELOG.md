@@ -1,3 +1,6 @@
+## 2026-12-08 #01
+【本地清理前把单机独有素材入库 + 密钥分离留档】用户要删本地项目，核对发现三类素材此前被 `.gitignore` 挡住、远程和 `~/AssetsLibrary/qxiuxian-raw/` 都没有副本：`assets_raw/images/` 109 个（21 MB，md5 与外部库零重合，多为 10-19～10-21 迁移后新生成）、`assets_raw/fonts/` 全量 MiSans woff2 2 个（9.6 MB）、`assets_raw/music/` 原始 BGM 源 mp3 7 个（17 MB）。改 `.gitignore` 移除这三段忽略（git 对目录级忽略无法用 `!` 反向恢复，只能删规则）并同步 `assets_raw/README.md`，合计 118 个新文件入库，双端推送 `65c8535`。**密钥不进公开仓**：`keystore/release.keystore`+`secret.txt`（APK 签名，同包名更新必须同签名，丢了无法覆盖安装）与 `media-gen/config/api.env`（网关 API 密钥）从未提交过，改存新建私有仓库 `favoroo/q-xiuxian-secrets`（clone 回 md5 校验一致）。`build/`（254 MB，4 个 APK 均在 GitHub Release、web 导出在 gh-pages）已删。涉及 `.gitignore`、`assets_raw/README.md`。
+
 ## 2026-11-07 #15
 【v0.1.27 双端发布（雷电缠身：拴绳口径全量收口）】发布内容即 #11~#14 那批改动（紫电链电/雷灵雀神雷逐帧贴敌、血祭 80% 生命、闪避去眼效）。门禁 core 6/6（UnitRunner 4241 / Smoke 72 / Pool 117 / Layout 79 / FontCoverage 14 / BalanceSim 930）→ `Version.gd`/`export_presets.cfg` 0.1.26→0.1.27（versionCode 127）→ APK `q-xiuxian-v0.1.27-arm64-v8a.apk`（SHA-256 `44007135…7d53`，51,850,632 字节）→ 双端 Tag `v0.1.27`（annotated）+ Release 均校验通过，双端 `/releases/latest` 指向 v0.1.27，附件修剪按配额走（GitHub 清掉 v0.1.17）。`ChangelogData.gd` 顶条 v0.1.27「雷电缠身」4 条（写入早于 build，APK 带新条目）。发布说明玩家视角 4 条（2 调整 2 修复），`validate_notes()` 通过。涉及 `scripts/autoload/Version.gd`、`export_presets.cfg`、`scripts/data/ChangelogData.gd`。
 
